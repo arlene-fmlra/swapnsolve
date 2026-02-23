@@ -1,0 +1,305 @@
+/* ===============================================
+COMP1235 - Assignment 1
+Student Names: Ethan Duong, Arlene Galang
+Student IDS: 101597470, 101612424
+Date: 2/22/2026
+   ===============================================*/
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800;900&display=swap');
+
+/*css variable for colour scheme*/
+
+:root {
+    --bg-dark: #121212;
+    --bg-card: #181818;
+    --bg-hover: #282828;
+    --text-white: #ffffff;
+    --text-gray: #b3b3b3;
+    --accent-green: #1db954;
+    --bg-press: #2a2a2a;
+    --bg-elevated: #242424;
+    --bg-hilighted: #121212;
+}
+
+/*reset and base style*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /*Inter for main content */
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+    padding-bottom: 100px; /* space for player bar */
+
+}
+
+.top-nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #000000;
+    z-index: 100;
+}
+
+nav-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.user_menu {
+    color: var(--text-gray);
+}
+
+.user-avatar{
+    width: 750px;
+    height: 750px;
+    object-fit: cover;
+}
+
+.main-content {
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 24px;
+}
+
+
+.music-card {
+    flex: 0 0 auto;
+    width: 180px;
+    background-color: var(--bg-card);
+    padding: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/*week 2: css grid*/
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+/*album card*/
+.album-card {
+    background-color: var(--bg-card);
+    padding: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.album-card:hover{
+    background-color: var(--bg-card);
+}
+/* album art container */
+.album-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+}
+
+.play-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+    border: none;
+    color: #000;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* week 4: show on hover*/
+
+.album-card:hover .play-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+    background-color: #1ed760;
+}
+
+.album-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.album-card p {
+    font-size: 0.875rem;
+    color: var(--text-gray);
+}
+
+
+/* week 1 and two */
+
+.now-playing {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--bg-hover);
+    padding: 16px 40px;
+}
+
+/* week 2*/
+
+.now-playing-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* space between elements */
+    align-items: center;
+}
+
+/* song info on the left */
+
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 30%;
+}
+
+.song-info img {
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.song-details h4 {
+    font-size: 0.875rem;
+    margin-bottom: 4px;
+}
+
+.song-details p {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+}
+/* controls (center) */
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.control-btn:hover {
+    color: var(--text-white);
+}
+
+.main-play {
+    width: 32px;
+    height: 32px;
+    background-color: var(--text-white);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.volume-control {
+    width: 30%;
+    text-align: right;
+}
+
+
+/*artists*/
+
+.artist-cover {
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.artist-cover img {
+    border-radius: 50%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.artist-card .play-btn {
+    bottom: 50%;
+    right: 50%;
+    transform: translate(50%, 50%) translateY(8px);
+    opacity: 0;
+}
+
+.artist-card:hover .play-btn {
+    opacity: 1;
+    transform: translate(50%, 50%) translateY(0);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 20px 0;
+    color: var(--text-white);
+}
+
+/* week 3 */
+
+@media (max-width: 768px) {
+    .album-card {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .top-nav {
+        padding: 16px 24px;
+    }
+    .main-content {
+        padding: 24px;
+    }
+}
+
+/* phone: 1 column, stacked player*/
+
+@media (max-width: 480px) {
+    .album-grid {
+        grid-template-columns: 1fr;
+    }
+    /*     week 3 */
+    .now-playing-inner {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .song-info, .volume-controls {
+        width: 100%;
+        justify-content: center;
+    }
+    .player-controls {
+        order: -1; /* moves controls to the top */
+    }
+}
